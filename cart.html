@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>愈见·饰界 - 购物车</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body data-page="cart">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <strong>愈见·饰界</strong>
+        <small>MEETLUME ADORNMENTS</small>
+      </a>
+      <nav class="nav">
+        <a data-nav="home" href="./index.html">首页</a>
+        <a data-nav="customize" href="./customize.html">定制</a>
+        <a data-nav="cart" href="./cart.html">购物车</a>
+        <a data-nav="checkout" href="./checkout.html">下单</a>
+        <a data-nav="orders" href="./orders.html">订单</a>
+        <a data-nav="profile" href="./profile.html">我的</a>
+      </nav>
+      <a class="cart-chip" href="./cart.html">购物车 <span data-cart-badge>0</span></a>
+    </header>
+
+    <main class="page">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>购物车商品</h2>
+          <small>支持数量调整、删除、清空</small>
+        </div>
+        <div class="cart-list" id="cartList"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>结算预览</h2>
+          <small>满 299 包邮</small>
+        </div>
+        <div class="summary" id="cartSummary"></div>
+        <div class="actions" style="margin-top: 10px">
+          <a class="btn btn-secondary" href="./customize.html">继续定制</a>
+          <button id="btnClearCart" class="btn btn-danger" type="button">清空购物车</button>
+          <button id="btnCheckout" class="btn btn-primary" type="button">去下单</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <footer class="footer"><span id="year"></span> © 愈见·饰界 | MEETLUME ADORNMENTS</footer>
+  </body>
+</html>

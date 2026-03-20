@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>愈见·饰界 - 订单页</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body data-page="orders">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <strong>愈见·饰界</strong>
+        <small>MEETLUME ADORNMENTS</small>
+      </a>
+      <nav class="nav">
+        <a data-nav="home" href="./index.html">首页</a>
+        <a data-nav="customize" href="./customize.html">定制</a>
+        <a data-nav="cart" href="./cart.html">购物车</a>
+        <a data-nav="checkout" href="./checkout.html">下单</a>
+        <a data-nav="orders" href="./orders.html">订单</a>
+        <a data-nav="profile" href="./profile.html">我的</a>
+      </nav>
+      <a class="cart-chip" href="./cart.html">购物车 <span data-cart-badge>0</span></a>
+    </header>
+
+    <main class="page">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>我的订单</h2>
+          <small>可执行支付、取消、发货、收货、再次购买等交互</small>
+        </div>
+        <div class="status-tabs" id="statusTabs">
+          <button class="status-btn active" data-status="全部">全部</button>
+          <button class="status-btn" data-status="待付款">待付款</button>
+          <button class="status-btn" data-status="待制作">待制作</button>
+          <button class="status-btn" data-status="已发货">已发货</button>
+          <button class="status-btn" data-status="已完成">已完成</button>
+          <button class="status-btn" data-status="已取消">已取消</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="cart-list" id="ordersList"></div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <footer class="footer"><span id="year"></span> © 愈见·饰界 | MEETLUME ADORNMENTS</footer>
+  </body>
+</html>

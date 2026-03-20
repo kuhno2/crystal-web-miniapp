@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>愈见·饰界 - 定制页</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body data-page="customize">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <strong>愈见·饰界</strong>
+        <small>MEETLUME ADORNMENTS</small>
+      </a>
+      <nav class="nav">
+        <a data-nav="home" href="./index.html">首页</a>
+        <a data-nav="customize" href="./customize.html">定制</a>
+        <a data-nav="cart" href="./cart.html">购物车</a>
+        <a data-nav="checkout" href="./checkout.html">下单</a>
+        <a data-nav="orders" href="./orders.html">订单</a>
+        <a data-nav="profile" href="./profile.html">我的</a>
+      </nav>
+      <a class="cart-chip" href="./cart.html">购物车 <span data-cart-badge>0</span></a>
+    </header>
+
+    <main class="page">
+      <section class="panel two-col">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>手串定制配置</h2>
+            <small>输入参数后可实时计算价格</small>
+          </div>
+          <form id="customizeForm" class="form-grid">
+            <div class="field-row">
+              <label>
+                手围（cm）
+                <input id="wrist" type="number" min="12" max="24" step="0.1" value="15.5" />
+              </label>
+              <label>
+                珠径（mm）
+                <input id="beadSize" type="number" min="6" max="14" step="1" value="8" />
+              </label>
+            </div>
+            <div class="field-row">
+              <label>
+                预算区间
+                <select id="budget">
+                  <option value="199">199以内</option>
+                  <option value="299" selected>200-299</option>
+                  <option value="399">300-399</option>
+                  <option value="499">400以上</option>
+                </select>
+              </label>
+              <label>
+                偏好颜色
+                <select id="color">
+                  <option>蓝灰</option>
+                  <option>白金</option>
+                  <option>粉紫</option>
+                  <option>墨绿</option>
+                  <option>黑金</option>
+                </select>
+              </label>
+            </div>
+            <div class="field-row">
+              <label>
+                功效偏好
+                <select id="effect">
+                  <option>招财</option>
+                  <option>事业</option>
+                  <option>桃花</option>
+                  <option selected>健康</option>
+                  <option>学业</option>
+                </select>
+              </label>
+              <label>
+                主珠
+                <select id="mainBead"></select>
+              </label>
+            </div>
+            <div class="field-row">
+              <label>
+                辅珠
+                <select id="subBead"></select>
+              </label>
+              <label>
+                隔珠
+                <select id="spacer"></select>
+              </label>
+            </div>
+            <div class="field-row">
+              <label>
+                吊坠
+                <select id="pendant"></select>
+              </label>
+              <label>
+                绳色
+                <select id="rope">
+                  <option>雾蓝</option>
+                  <option>浅米</option>
+                  <option>墨绿</option>
+                  <option>曜黑</option>
+                </select>
+              </label>
+            </div>
+            <div class="field-row">
+              <label>
+                包装
+                <select id="packaging"></select>
+              </label>
+            </div>
+            <div class="actions">
+              <button id="btnGenerate" type="button" class="btn btn-primary">生成搭配方案</button>
+              <button id="btnAddCart" type="button" class="btn btn-secondary">加入购物车</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>水晶模型定制预览</h2>
+            <small>随配置实时更新，可旋转缩放</small>
+          </div>
+          <div class="bracelet-preview-wrap">
+            <div class="bracelet-stage spinning" id="braceletStage">
+              <div class="muted">模型生成中...</div>
+            </div>
+            <div class="preview-controls">
+              <div class="field-row">
+                <label>
+                  旋转角度
+                  <input id="modelRotate" type="range" min="-180" max="180" value="0" />
+                </label>
+                <label>
+                  缩放比例
+                  <input id="modelZoom" type="range" min="80" max="130" value="100" />
+                </label>
+              </div>
+              <div class="actions">
+                <button id="btnAutoSpin" type="button" class="btn btn-secondary">停止自动旋转</button>
+                <button id="btnResetModel" type="button" class="btn btn-secondary">重置视角</button>
+              </div>
+            </div>
+            <div class="model-legend" id="modelLegend"></div>
+            <div class="muted" id="modelMeta">模型待生成</div>
+          </div>
+
+          <div class="panel-head">
+            <h2>搭配结果卡片</h2>
+            <small>动态展示材料与价格明细</small>
+          </div>
+          <div class="result-box" id="designResult">点击“生成搭配方案”查看结果。</div>
+          <div class="panel-head" style="margin-top: 14px">
+            <h2>自动推荐 3 套方案</h2>
+            <small>基础 / 进阶 / 高配</small>
+          </div>
+          <div class="recommend-list" id="recommendList"></div>
+        </article>
+      </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <footer class="footer"><span id="year"></span> © 愈见·饰界 | MEETLUME ADORNMENTS</footer>
+  </body>
+</html>

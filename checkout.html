@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>愈见·饰界 - 下单页</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body data-page="checkout">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <strong>愈见·饰界</strong>
+        <small>MEETLUME ADORNMENTS</small>
+      </a>
+      <nav class="nav">
+        <a data-nav="home" href="./index.html">首页</a>
+        <a data-nav="customize" href="./customize.html">定制</a>
+        <a data-nav="cart" href="./cart.html">购物车</a>
+        <a data-nav="checkout" href="./checkout.html">下单</a>
+        <a data-nav="orders" href="./orders.html">订单</a>
+        <a data-nav="profile" href="./profile.html">我的</a>
+      </nav>
+      <a class="cart-chip" href="./cart.html">购物车 <span data-cart-badge>0</span></a>
+    </header>
+
+    <main class="page">
+      <section class="panel two-col">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>确认商品</h2>
+            <small>下单前最后检查</small>
+          </div>
+          <div class="cart-list" id="checkoutCart"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>收货与支付</h2>
+            <small>支持模拟支付与待付款下单</small>
+          </div>
+          <form id="checkoutForm" class="form-grid">
+            <label>
+              收货地址
+              <select id="addressSelect"></select>
+            </label>
+
+            <div id="newAddressBlock" class="form-grid" style="display: none">
+              <label>
+                收件人
+                <input id="newName" type="text" placeholder="请输入收件人姓名" />
+              </label>
+              <label>
+                手机号
+                <input id="newPhone" type="text" placeholder="请输入手机号" />
+              </label>
+              <label>
+                详细地址
+                <input id="newDetail" type="text" placeholder="请输入详细地址" />
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label>
+                优惠券
+                <select id="coupon">
+                  <option value="none">不使用</option>
+                  <option value="new20">新客券 -20</option>
+                  <option value="over299_30">满299减30</option>
+                  <option value="over499_50">满499减50</option>
+                </select>
+              </label>
+              <label>
+                配送方式
+                <select id="shippingType">
+                  <option value="standard">标准快递（12元，满299包邮）</option>
+                  <option value="express">顺丰加急（18元）</option>
+                  <option value="pickup">到店自提（0元）</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              支付模式
+              <select id="payMode">
+                <option value="mock">模拟支付（下单即支付成功）</option>
+                <option value="wx">待付款订单（后续支付）</option>
+              </select>
+            </label>
+
+            <label>
+              备注
+              <textarea id="remark" placeholder="例如：礼盒附卡片内容、发货时间要求"></textarea>
+            </label>
+
+            <div class="summary" id="checkoutSummary"></div>
+            <button class="btn btn-primary" type="submit">提交订单</button>
+          </form>
+        </article>
+      </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <footer class="footer"><span id="year"></span> © 愈见·饰界 | MEETLUME ADORNMENTS</footer>
+  </body>
+</html>
