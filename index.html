@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>愈见·饰界 | 水晶手串定制</title>
+    <style>
+      :root {
+        --bg: #f3f6f8;
+        --panel: #ffffff;
+        --ink: #203040;
+        --muted: #5e7083;
+        --accent: #6f8598;
+        --accent-2: #d9c7a2;
+        --ok: #1d8f63;
+        --danger: #b84a4a;
+        --border: #d8e1e8;
+        --shadow: 0 10px 30px rgba(21, 45, 64, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        background:
+          radial-gradient(circle at 10% 0%, #e9f1f7, transparent 40%),
+          radial-gradient(circle at 90% 100%, #f4ecdf, transparent 36%),
+          var(--bg);
+      }
+
+      .container {
+        width: min(1080px, 92vw);
+        margin: 24px auto 56px;
+      }
+
+      .hero {
+        background: linear-gradient(130deg, #f9fcff 0%, #eef4f8 40%, #f8f1e8 100%);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        padding: 24px;
+      }
+
+      .brand {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-size: 28px;
+      }
+
+      .brand small {
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+      }
+
+      .tagline {
+        margin: 14px 0 0;
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .hero p {
+        margin: 14px 0 0;
+        line-height: 1.75;
+        color: #34495d;
+      }
+
+      .grid {
+        margin-top: 18px;
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 18px;
+      }
+
+      .card h2 {
+        margin: 0 0 10px;
+        font-size: 18px;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .chip {
+        border: 1px solid #c9d6e2;
+        background: #f8fbfe;
+        color: #3f5871;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 13px;
+      }
+
+      .preview {
+        margin-top: 14px;
+        border: 1px dashed #b8c8d6;
+        border-radius: 12px;
+        min-height: 120px;
+        display: grid;
+        place-items: center;
+        color: #5f7488;
+        text-align: center;
+        padding: 10px;
+      }
+
+      .rotating {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        border: 6px solid #aac0d2;
+        border-top-color: #6d8396;
+        animation: spin 2.4s linear infinite;
+        margin-bottom: 8px;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      form {
+        display: grid;
+        gap: 12px;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      label {
+        display: grid;
+        gap: 6px;
+        font-size: 13px;
+        color: #41596f;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid #bfd0dd;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 14px;
+        font-family: inherit;
+        background: #fbfdff;
+      }
+
+      textarea {
+        min-height: 78px;
+        resize: vertical;
+      }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        border: none;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: transform 0.12s ease, opacity 0.2s ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-main {
+        background: linear-gradient(120deg, #6f8598, #7e98ad);
+        color: #fff;
+      }
+
+      .btn-sub {
+        background: #e7eef4;
+        color: #2f4b61;
+      }
+
+      .btn-pay {
+        background: linear-gradient(120deg, #1f8c64, #2aa975);
+        color: #fff;
+      }
+
+      .result {
+        border: 1px solid #cde0ef;
+        border-radius: 12px;
+        background: #f6fbff;
+        padding: 12px;
+        line-height: 1.7;
+        color: #2d465d;
+        margin-top: 8px;
+      }
+
+      .price {
+        margin-top: 8px;
+        font-size: 20px;
+        font-weight: 700;
+        color: #1f4868;
+      }
+
+      .tiny {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .cart-item {
+        border: 1px solid #d7e3ed;
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 10px;
+        background: #fbfdff;
+      }
+
+      .cart-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .cart-title {
+        font-weight: 600;
+      }
+
+      .cart-tools {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+
+      .icon-btn {
+        border: 1px solid #b6c9d9;
+        background: #fff;
+        color: #315069;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        padding: 0;
+      }
+
+      .danger {
+        color: var(--danger);
+      }
+
+      .ok {
+        color: var(--ok);
+      }
+
+      .checkout-line {
+        display: flex;
+        justify-content: space-between;
+        margin: 6px 0;
+      }
+
+      .section-title {
+        margin-top: 0;
+      }
+
+      .notice {
+        border: 1px solid #f0dcba;
+        background: #fff8eb;
+        color: #7d5b27;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+
+      .flow li {
+        margin-bottom: 8px;
+        line-height: 1.6;
+      }
+
+      footer {
+        margin-top: 18px;
+        text-align: center;
+        color: #697f91;
+        font-size: 12px;
+      }
+
+      @media (max-width: 860px) {
+        .grid,
+        .row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <section class="hero">
+        <div class="brand">
+          <div>
+            <h1>愈见·饰界</h1>
+            <small>MEETLUME ADORNMENTS</small>
+            <div class="tagline">晶为指引，与己相拥</div>
+          </div>
+          <div class="notice">
+            网页演示版小程序<br />
+            支持：定制计算 / 购物车 / 模拟下单
+          </div>
+        </div>
+        <p>
+          愈见饰界，是面向18-35岁年轻群体的疗愈水晶饰品品牌。品牌以静谧蓝灰色为视觉主调，
+          从海螺与星光中汲取设计灵感，秉持手工制作、天然疗愈、生活美学的理念，为每一位年轻人带来温柔治愈的佩戴体验。
+        </p>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>首页展示（热门分类）</h2>
+          <div class="chips">
+            <span class="chip">白水晶</span>
+            <span class="chip">紫水晶</span>
+            <span class="chip">粉晶</span>
+            <span class="chip">黄水晶</span>
+            <span class="chip">黑曜石</span>
+            <span class="chip">绿幽灵</span>
+          </div>
+          <div class="preview">
+            <div>
+              <div class="rotating"></div>
+              高精度3D模型预览占位<br />
+              （可后续替换为 Three.js + glTF）
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>定制页（核心）</h2>
+          <form id="customForm">
+            <div class="row">
+              <label>
+                手围（cm）
+                <input id="wrist" type="number" min="12" max="24" step="0.1" value="15.5" required />
+              </label>
+              <label>
+                珠径（mm）
+                <input id="beadSize" type="number" min="6" max="14" step="1" value="8" required />
+              </label>
+            </div>
+            <div class="row">
+              <label>
+                预算区间
+                <select id="budget">
+                  <option value="199">199以内</option>
+                  <option value="299" selected>200-299</option>
+                  <option value="399">300-399</option>
+                  <option value="499">400以上</option>
+                </select>
+              </label>
+              <label>
+                偏好颜色
+                <select id="color">
+                  <option>蓝灰</option>
+                  <option>白金</option>
+                  <option>粉紫</option>
+                  <option>墨绿</option>
+                  <option>黑金</option>
+                </select>
+              </label>
+            </div>
+            <div class="row">
+              <label>
+                功效偏好
+                <select id="effect">
+                  <option>招财</option>
+                  <option>事业</option>
+                  <option>桃花</option>
+                  <option selected>健康</option>
+                  <option>学业</option>
+                </select>
+              </label>
+              <label>
+                主珠
+                <select id="mainBead"></select>
+              </label>
+            </div>
+            <div class="row">
+              <label>
+                辅珠
+                <select id="subBead"></select>
+              </label>
+              <label>
+                吊坠
+                <select id="pendant"></select>
+              </label>
+            </div>
+            <div class="row">
+              <label>
+                绳色
+                <select id="rope">
+                  <option>雾蓝</option>
+                  <option>浅米</option>
+                  <option>墨绿</option>
+                  <option>曜黑</option>
+                </select>
+              </label>
+              <label>
+                包装
+                <select id="packaging">
+                  <option value="0">简装（0元）</option>
+                  <option value="12">礼盒（12元）</option>
+                  <option value="28">礼盒+祝福卡（28元）</option>
+                </select>
+              </label>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn-main" id="btnGenerate">生成搭配方案</button>
+              <button type="button" class="btn-sub" id="btnAddCart">加入购物车</button>
+            </div>
+            <div class="result" id="resultCard">点击“生成搭配方案”查看结果卡片。</div>
+          </form>
+        </article>
+
+        <article class="card">
+          <h2>购物车</h2>
+          <div id="cartList"></div>
+          <div class="price" id="cartTotal">合计：¥0.00</div>
+          <div class="tiny">支持数量调整、删除；数据保存在浏览器本地。</div>
+        </article>
+
+        <article class="card">
+          <h2>下单页（模拟）</h2>
+          <form id="checkoutForm">
+            <label>
+              收货地址
+              <input id="address" type="text" placeholder="请输入详细地址" required />
+            </label>
+            <label>
+              备注
+              <textarea id="remark" placeholder="例如：希望先寄顺丰，卡片写“生日快乐”"></textarea>
+            </label>
+            <div class="row">
+              <label>
+                优惠券
+                <select id="coupon">
+                  <option value="0">不使用</option>
+                  <option value="20">新客券 -20</option>
+                  <option value="30">满299减30</option>
+                </select>
+              </label>
+              <label>
+                支付方式
+                <select id="payMode">
+                  <option value="mock">模拟支付</option>
+                  <option value="wx">微信支付（演示占位）</option>
+                </select>
+              </label>
+            </div>
+            <div id="checkoutBreakdown"></div>
+            <div class="actions">
+              <button type="submit" class="btn-pay">提交订单并支付</button>
+            </div>
+          </form>
+          <div class="tiny" id="orderMsg"></div>
+        </article>
+
+        <article class="card">
+          <h2 class="section-title">完整步骤与流失优化（示例）</h2>
+          <ol class="flow">
+            <li>进入首页 -> 看到品牌与主打款。流失点：价值不清晰；优化：首屏直接写“3步完成定制，预算实时可见”。</li>
+            <li>进入定制页 -> 录入手围/珠径/偏好。流失点：输入复杂；优化：提供默认推荐和一键示例。</li>
+            <li>生成方案 -> 查看清单与价格。流失点：怕踩坑；优化：展示价格构成和材料来源说明。</li>
+            <li>加入购物车 -> 确认数量。流失点：反复对比；优化：加“再来一条送礼”快捷按钮。</li>
+            <li>填写地址并支付。流失点：支付顾虑；优化：展示售后承诺与发货时效。</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h2 class="section-title">运营与复购（示例）</h2>
+          <ul>
+            <li>新客转化：首单减20 + 限时包邮。</li>
+            <li>老客复购：生日月专属券 + 节日主题串推荐。</li>
+            <li>社群传播：晒单返券，邀请好友下单双方各得10元券。</li>
+          </ul>
+        </article>
+      </section>
+
+      <footer>© 2026 愈见·饰界 | MEETLUME ADORNMENTS</footer>
+    </div>
+
+    <script>
+      const MATERIALS = {
+        mainBead: [
+          { name: "白水晶", price: 9.5 },
+          { name: "紫水晶", price: 12.5 },
+          { name: "粉晶", price: 11 },
+          { name: "黄水晶", price: 14.5 },
+          { name: "黑曜石", price: 10.5 },
+          { name: "绿幽灵", price: 16.5 }
+        ],
+        subBead: [
+          { name: "月光石", price: 6.8 },
+          { name: "海蓝宝", price: 8.2 },
+          { name: "金曜石", price: 7.5 },
+          { name: "草莓晶", price: 8.8 }
+        ],
+        pendant: [
+          { name: "无吊坠", price: 0 },
+          { name: "银饰小吊坠", price: 18 },
+          { name: "贝母吊坠", price: 26 },
+          { name: "14K包金吊坠", price: 38 }
+        ]
+      };
+
+      const FIXED_LABOR = 20;
+      const SHIPPING = 12;
+      const FREE_SHIPPING_THRESHOLD = 299;
+      const CART_KEY = "meetlume_cart_v1";
+
+      const el = {
+        mainBead: document.getElementById("mainBead"),
+        subBead: document.getElementById("subBead"),
+        pendant: document.getElementById("pendant"),
+        resultCard: document.getElementById("resultCard"),
+        cartList: document.getElementById("cartList"),
+        cartTotal: document.getElementById("cartTotal"),
+        checkoutBreakdown: document.getElementById("checkoutBreakdown"),
+        orderMsg: document.getElementById("orderMsg")
+      };
+
+      const state = {
+        currentDesign: null,
+        cart: []
+      };
+
+      function fillSelect(selectEl, list) {
+        selectEl.innerHTML = "";
+        list.forEach((item) => {
+          const opt = document.createElement("option");
+          opt.value = item.name;
+          opt.textContent = `${item.name}（¥${item.price.toFixed(1)}/颗）`;
+          opt.dataset.price = item.price;
+          selectEl.appendChild(opt);
+        });
+      }
+
+      function getNumber(id) {
+        return Number(document.getElementById(id).value);
+      }
+
+      function getText(id) {
+        return document.getElementById(id).value;
+      }
+
+      function selectedItem(selectEl, list) {
+        return list.find((i) => i.name === selectEl.value);
+      }
+
+      function validateInputs(wrist, beadSize) {
+        if (wrist < 12 || wrist > 24) {
+          return "手围请填写 12-24cm。";
+        }
+        if (beadSize < 6 || beadSize > 14) {
+          return "珠径请填写 6-14mm。";
+        }
+        return "";
+      }
+
+      // 根据手围和珠径估算珠子颗数，保留最小18颗，避免异常值。
+      function estimateCount(wrist, beadSize) {
+        const beadDiameterCm = beadSize / 10;
+        const raw = wrist / beadDiameterCm;
+        return Math.max(18, Math.round(raw));
+      }
+
+      function recommendedLevel(budgetValue) {
+        if (budgetValue <= 199) return "基础";
+        if (budgetValue <= 299) return "进阶";
+        return "高配";
+      }
+
+      function calculateDesign() {
+        const wrist = getNumber("wrist");
+        const beadSize = getNumber("beadSize");
+        const budget = getNumber("budget");
+        const color = getText("color");
+        const effect = getText("effect");
+        const rope = getText("rope");
+        const packaging = getNumber("packaging");
+
+        const invalid = validateInputs(wrist, beadSize);
+        if (invalid) {
+          el.resultCard.innerHTML = `<span class="danger">${invalid}</span>`;
+          return null;
+        }
+
+        const main = selectedItem(el.mainBead, MATERIALS.mainBead);
+        const sub = selectedItem(el.subBead, MATERIALS.subBead);
+        const pendant = selectedItem(el.pendant, MATERIALS.pendant);
+
+        const beadCount = estimateCount(wrist, beadSize);
+        const mainCount = Math.max(12, beadCount - 6);
+        const subCount = beadCount - mainCount;
+
+        const mainCost = mainCount * main.price;
+        const subCost = subCount * sub.price;
+        const decoCost = pendant.price;
+        const subtotal = mainCost + subCost + decoCost + FIXED_LABOR + packaging;
+        const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING;
+        const total = subtotal + shipping;
+        const level = recommendedLevel(budget);
+
+        const design = {
+          id: `D${Date.now()}`,
+          wrist,
+          beadSize,
+          budget,
+          color,
+          effect,
+          rope,
+          packaging,
+          level,
+          material: {
+            main,
+            sub,
+            pendant
+          },
+          counts: {
+            beadCount,
+            mainCount,
+            subCount
+          },
+          fees: {
+            mainCost,
+            subCost,
+            decoCost,
+            labor: FIXED_LABOR,
+            packaging,
+            shipping,
+            subtotal,
+            total
+          }
+        };
+
+        state.currentDesign = design;
+        renderDesignCard(design);
+        return design;
+      }
+
+      function renderDesignCard(design) {
+        const noteMap = {
+          招财: "黄水晶 / 金色元素可增强财富象征。",
+          事业: "黑曜石 / 海蓝宝适合稳定心态与执行力。",
+          桃花: "粉晶 / 月光石组合更柔和。",
+          健康: "白水晶 / 绿幽灵偏平衡与舒缓。",
+          学业: "紫水晶可加强专注氛围。"
+        };
+        el.resultCard.innerHTML = `
+          <strong>${design.level}方案 · ${design.effect}偏好</strong><br />
+          手围 ${design.wrist}cm，珠径 ${design.beadSize}mm，预计 ${design.counts.beadCount} 颗<br />
+          主珠：${design.material.main.name} × ${design.counts.mainCount}<br />
+          辅珠：${design.material.sub.name} × ${design.counts.subCount}<br />
+          吊坠：${design.material.pendant.name}，绳色：${design.rope}<br />
+          预算档：${design.budget}，色系：${design.color}<br />
+          <div class="price">总价：¥${design.fees.total.toFixed(2)}</div>
+          <div class="tiny">
+            价格明细：主珠¥${design.fees.mainCost.toFixed(2)} + 辅珠¥${design.fees.subCost.toFixed(2)} +
+            配饰¥${design.fees.decoCost.toFixed(2)} + 工费¥${design.fees.labor.toFixed(2)} +
+            包装¥${design.fees.packaging.toFixed(2)} + 运费¥${design.fees.shipping.toFixed(2)}
+          </div>
+          <div class="ok">说明：${noteMap[design.effect]}</div>
+        `;
+      }
+
+      function saveCart() {
+        localStorage.setItem(CART_KEY, JSON.stringify(state.cart));
+      }
+
+      function loadCart() {
+        try {
+          const cached = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+          if (Array.isArray(cached)) state.cart = cached;
+        } catch (err) {
+          state.cart = [];
+        }
+      }
+
+      function addToCart() {
+        const design = state.currentDesign || calculateDesign();
+        if (!design) return;
+        const existing = state.cart.find((item) => item.id === design.id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({
+            id: design.id,
+            title: `${design.level}方案-${design.material.main.name}/${design.material.sub.name}`,
+            qty: 1,
+            unitPrice: design.fees.total,
+            payload: design
+          });
+        }
+        saveCart();
+        renderCart();
+      }
+
+      function updateQty(id, delta) {
+        const target = state.cart.find((i) => i.id === id);
+        if (!target) return;
+        target.qty += delta;
+        if (target.qty <= 0) {
+          state.cart = state.cart.filter((i) => i.id !== id);
+        }
+        saveCart();
+        renderCart();
+      }
+
+      function removeItem(id) {
+        state.cart = state.cart.filter((i) => i.id !== id);
+        saveCart();
+        renderCart();
+      }
+
+      function cartSubtotal() {
+        return state.cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+      }
+
+      function renderCart() {
+        if (!state.cart.length) {
+          el.cartList.innerHTML = "<div class='tiny'>购物车为空，请先生成并加入一个方案。</div>";
+          el.cartTotal.textContent = "合计：¥0.00";
+          renderCheckoutBreakdown();
+          return;
+        }
+        el.cartList.innerHTML = state.cart
+          .map(
+            (item) => `
+              <div class="cart-item">
+                <div class="cart-head">
+                  <div>
+                    <div class="cart-title">${item.title}</div>
+                    <div class="tiny">单价：¥${item.unitPrice.toFixed(2)}</div>
+                  </div>
+                  <div class="cart-tools">
+                    <button type="button" class="icon-btn" data-op="minus" data-id="${item.id}">-</button>
+                    <span>${item.qty}</span>
+                    <button type="button" class="icon-btn" data-op="plus" data-id="${item.id}">+</button>
+                    <button type="button" class="icon-btn danger" data-op="remove" data-id="${item.id}">x</button>
+                  </div>
+                </div>
+              </div>
+            `
+          )
+          .join("");
+
+        const total = cartSubtotal();
+        el.cartTotal.textContent = `合计：¥${total.toFixed(2)}`;
+        renderCheckoutBreakdown();
+      }
+
+      function checkoutSummary() {
+        const goods = cartSubtotal();
+        const coupon = Number(getText("coupon"));
+        const shipping = goods >= FREE_SHIPPING_THRESHOLD ? 0 : goods > 0 ? SHIPPING : 0;
+        const final = Math.max(0, goods + shipping - coupon);
+        return { goods, shipping, coupon, final };
+      }
+
+      function renderCheckoutBreakdown() {
+        const { goods, shipping, coupon, final } = checkoutSummary();
+        el.checkoutBreakdown.innerHTML = `
+          <div class="checkout-line"><span>商品金额</span><span>¥${goods.toFixed(2)}</span></div>
+          <div class="checkout-line"><span>运费</span><span>¥${shipping.toFixed(2)}</span></div>
+          <div class="checkout-line"><span>优惠券</span><span>-¥${coupon.toFixed(2)}</span></div>
+          <div class="checkout-line"><strong>应付总额</strong><strong>¥${final.toFixed(2)}</strong></div>
+        `;
+      }
+
+      function placeOrder(ev) {
+        ev.preventDefault();
+        const address = getText("address").trim();
+        if (!state.cart.length) {
+          el.orderMsg.innerHTML = "<span class='danger'>请先添加商品到购物车。</span>";
+          return;
+        }
+        if (!address) {
+          el.orderMsg.innerHTML = "<span class='danger'>请填写收货地址。</span>";
+          return;
+        }
+        const mode = getText("payMode");
+        const { final } = checkoutSummary();
+        const orderNo = `ML${new Date().toISOString().replace(/\D/g, "").slice(0, 14)}`;
+        if (mode === "mock") {
+          el.orderMsg.innerHTML = `<span class='ok'>模拟支付成功，订单号 ${orderNo}，支付金额 ¥${final.toFixed(
+            2
+          )}。</span>`;
+          state.cart = [];
+          saveCart();
+          renderCart();
+        } else {
+          el.orderMsg.innerHTML =
+            "<span class='danger'>微信支付为占位逻辑：接入时请替换为真实支付参数签名与回调处理。</span>";
+        }
+      }
+
+      function bindEvents() {
+        document.getElementById("btnGenerate").addEventListener("click", calculateDesign);
+        document.getElementById("btnAddCart").addEventListener("click", addToCart);
+        document.getElementById("coupon").addEventListener("change", renderCheckoutBreakdown);
+        document.getElementById("checkoutForm").addEventListener("submit", placeOrder);
+
+        el.cartList.addEventListener("click", (e) => {
+          const target = e.target;
+          if (!(target instanceof HTMLElement)) return;
+          const op = target.dataset.op;
+          const id = target.dataset.id;
+          if (!op || !id) return;
+          if (op === "minus") updateQty(id, -1);
+          if (op === "plus") updateQty(id, 1);
+          if (op === "remove") removeItem(id);
+        });
+      }
+
+      function init() {
+        fillSelect(el.mainBead, MATERIALS.mainBead);
+        fillSelect(el.subBead, MATERIALS.subBead);
+        fillSelect(el.pendant, MATERIALS.pendant);
+        loadCart();
+        bindEvents();
+        renderCart();
+        calculateDesign();
+      }
+
+      init();
+    </script>
+  </body>
+</html>
